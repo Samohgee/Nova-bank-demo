@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NovaBank Dashboard</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <i class="fa-solid fa-building-columns"></i>
+
+            <h2>NovaBank</h2>
+
+        </div>
+
+        <ul class="menu">
+
+            <li class="active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-wallet"></i>
+                <span>Accounts</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                <span>Transfer</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-arrow-down"></i>
+                <span>Receive</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Analytics</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-credit-card"></i>
+                <span>Cards</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>History</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </li>
+
+        </ul>
+
+        <button id="logoutBtn" class="logout">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </button>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="content">
+
+        <!-- Top Navigation -->
+
+        <header class="topbar">
+
+            <div class="search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text" placeholder="Search transaction...">
+
+            </div>
+
+            <div class="top-right">
+
+                <button class="icon-btn">
+
+                    <i class="fa-solid fa-bell"></i>
+
+                </button>
+
+                <button class="icon-btn">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+                <div class="profile">
+
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=0D8ABC&color=fff">
+
+                    <div>
+
+                        <h4 id="usernameDisplay">Admin</h4>
+
+                        <small>Premium Account</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Welcome -->
+
+        <section class="welcome">
+
+            <h1>Welcome back 👋</h1>
+
+            <p>Manage your finances securely from one dashboard.</p>
+
+        </section>
+
+        <!-- Balance Cards -->
+
+        <section class="cards">
+
+            <div class="balance-card main">
+
+                <small>Total Balance</small>
+
+                <h1 id="balance">
+
+                    $25,000.00
+
+                </h1>
+
+                <p>Available Balance</p>
+
+            </div>
+
+            <div class="mini-card">
+
+                <i class="fa-solid fa-arrow-trend-up"></i>
+
+                <h3>$5,400</h3>
+
+                <span>Income</span>
+
+            </div>
+
+            <div class="mini-card">
+
+                <i class="fa-solid fa-arrow-trend-down"></i>
+
+                <h3>$1,780</h3>
+
+                <span>Expenses</span>
+
+            </div>
+
+            <div class="mini-card">
+
+                <i class="fa-solid fa-piggy-bank"></i>
+
+                <h3>$13,600</h3>
+
+                <span>Savings</span>
+
+            </div>
+
+        </section>
+
+        <!-- Quick Actions -->
+
+        <section class="quick-actions">
+
+            <button id="addMoneyBtn">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Money
+
+            </button>
+
+            <button>
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+                Send Money
+
+            </button>
+
+            <button>
+
+                <i class="fa-solid fa-download"></i>
+
+                Receive
+
+            </button>
+
+            <button>
+
+                <i class="fa-solid fa-building-columns"></i>
+
+                Bank Transfer
+
+            </button>
+
+            <button>
+
+                <i class="fa-solid fa-credit-card"></i>
+
+                Cards
+
+            </button>
+
+        </section>
+
+        <!-- Main Grid -->
+
+        <section class="dashboard-grid">
+
+            <!-- Left Column -->
+
+            <div class="left-column">
+
+                <!-- Add Money Section -->
+
+                <div class="card">
+
+                    <h2>
+
+                        <i class="fa-solid fa-wallet"></i>
+
+                        Add Money
+
+                    </h2>
+
+                    <!-- Part 2 continues here -->
+
+                </div>
+
+            </div>
+
+            <!-- Right Column -->
+
+            <div class="right-column">
+
+                <div class="card">
+
+                    <h2>
+
+                        <i class="fa-solid fa-chart-column"></i>
+
+                        Financial Overview
+
+                    </h2>
+
+                    <canvas id="financeChart"></canvas>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>
+
+                        <i class="fa-solid fa-clock"></i>
+
+                        Recent Activity
+
+                    </h2>
+
+                    <div id="activityList">
+
+                        <!-- Transactions added by JavaScript -->
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- =========================
+     ADD MONEY
+========================= -->
+
+<div class="add-money">
+
+    <label>Amount</label>
+
+    <input
+        type="number"
+        id="addAmount"
+        placeholder="Enter amount">
+
+    <label>Select Currency</label>
+
+    <select id="currency">
+
+        <option value="USD">🇺🇸 USD - US Dollar</option>
+        <option value="EUR">🇪🇺 EUR - Euro</option>
+        <option value="GBP">🇬🇧 GBP - Pound Sterling</option>
+        <option value="NGN">🇳🇬 NGN - Nigerian Naira</option>
+        <option value="CAD">🇨🇦 CAD - Canadian Dollar</option>
+        <option value="AUD">🇦🇺 AUD - Australian Dollar</option>
+        <option value="NZD">🇳🇿 NZD - New Zealand Dollar</option>
+        <option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+        <option value="CNY">🇨🇳 CNY - Chinese Yuan</option>
+        <option value="INR">🇮🇳 INR - Indian Rupee</option>
+        <option value="AED">🇦🇪 AED - UAE Dirham</option>
+        <option value="SAR">🇸🇦 SAR - Saudi Riyal</option>
+        <option value="QAR">🇶🇦 QAR - Qatar Riyal</option>
+        <option value="KWD">🇰🇼 KWD - Kuwaiti Dinar</option>
+        <option value="BHD">🇧🇭 BHD - Bahraini Dinar</option>
+        <option value="OMR">🇴🇲 OMR - Omani Rial</option>
+        <option value="CHF">🇨🇭 CHF - Swiss Franc</option>
+        <option value="SEK">🇸🇪 SEK - Swedish Krona</option>
+        <option value="NOK">🇳🇴 NOK - Norwegian Krone</option>
+        <option value="DKK">🇩🇰 DKK - Danish Krone</option>
+        <option value="ZAR">🇿🇦 ZAR - South African Rand</option>
+        <option value="GHS">🇬🇭 GHS - Ghana Cedi</option>
+        <option value="KES">🇰🇪 KES - Kenyan Shilling</option>
+        <option value="EGP">🇪🇬 EGP - Egyptian Pound</option>
+        <option value="MAD">🇲🇦 MAD - Moroccan Dirham</option>
+        <option value="TRY">🇹🇷 TRY - Turkish Lira</option>
+        <option value="RUB">🇷🇺 RUB - Russian Ruble</option>
+        <option value="MXN">🇲🇽 MXN - Mexican Peso</option>
+        <option value="BRL">🇧🇷 BRL - Brazilian Real</option>
+        <option value="ARS">🇦🇷 ARS - Argentine Peso</option>
+        <option value="CLP">🇨🇱 CLP - Chilean Peso</option>
+        <option value="COP">🇨🇴 COP - Colombian Peso</option>
+        <option value="SGD">🇸🇬 SGD - Singapore Dollar</option>
+        <option value="MYR">🇲🇾 MYR - Malaysian Ringgit</option>
+        <option value="THB">🇹🇭 THB - Thai Baht</option>
+        <option value="PHP">🇵🇭 PHP - Philippine Peso</option>
+        <option value="IDR">🇮🇩 IDR - Indonesian Rupiah</option>
+        <option value="VND">🇻🇳 VND - Vietnamese Dong</option>
+        <option value="KRW">🇰🇷 KRW - South Korean Won</option>
+        <option value="PKR">🇵🇰 PKR - Pakistani Rupee</option>
+
+    </select>
+
+    <button id="confirmAddMoney">
+
+        <i class="fa-solid fa-plus-circle"></i>
+
+        Add Money
+
+    </button>
+
+</div>
+
+</div>
+
+<!-- =========================
+SEND MONEY
+========================= -->
+
+<div class="card">
+
+<h2>
+
+<i class="fa-solid fa-paper-plane"></i>
+
+Send Money
+
+</h2>
+
+<input
+type="text"
+id="recipient"
+placeholder="Recipient Name">
+
+<input
+type="text"
+id="accountNumber"
+placeholder="Account Number">
+
+<input
+type="number"
+id="sendAmount"
+placeholder="Amount">
+
+<button id="sendMoney">
+
+Send Money
+
+</button>
+
+</div>
+
+<!-- =========================
+RECEIVE MONEY
+========================= -->
+
+<div class="card">
+
+<h2>
+
+<i class="fa-solid fa-download"></i>
+
+Receive Money
+
+</h2>
+
+<div class="receive-box">
+
+<h3>Account Details</h3>
+
+<p><strong>Bank:</strong> NovaBank</p>
+
+<p><strong>Account Name:</strong> Admin User</p>
+
+<p><strong>Account Number:</strong> 6023456789</p>
+
+<hr>
+
+<div class="qr">
+
+<i class="fa-solid fa-qrcode"></i>
+
+</div>
+
+<p>Scan QR Code to receive payments</p>
+
+</div>
+
+</div>
+
+<!-- =========================
+TRANSACTION HISTORY
+========================= -->
+
+<div class="card">
+
+<h2>
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+Recent Transactions
+
+</h2>
+
+<table class="transactions">
+
+<thead>
+
+<tr>
+
+<th>Date</th>
+
+<th>Description</th>
+
+<th>Currency</th>
+
+<th>Amount</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody id="transactionTable">
+
+<tr>
+
+<td>Today</td>
+
+<td>Initial Deposit</td>
+
+<td>USD</td>
+
+<td>$25,000</td>
+
+<td><span class="success">Completed</span></td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+<!-- =========================
+     FINANCIAL INSIGHTS
+========================= -->
+
+<section class="insights">
+
+    <div class="insight-card">
+        <i class="fa-solid fa-chart-pie"></i>
+        <h3>Monthly Spending</h3>
+        <h2>$4,850</h2>
+        <span class="up">+8.2%</span>
+    </div>
+
+    <div class="insight-card">
+        <i class="fa-solid fa-arrow-trend-up"></i>
+        <h3>Monthly Income</h3>
+        <h2>$12,600</h2>
+        <span class="up">+15.4%</span>
+    </div>
+
+    <div class="insight-card">
+        <i class="fa-solid fa-piggy-bank"></i>
+        <h3>Total Savings</h3>
+        <h2>$36,250</h2>
+        <span class="up">+12%</span>
+    </div>
+
+</section>
+
+<!-- =========================
+NOTIFICATIONS
+========================= -->
+
+<section class="notifications">
+
+    <div class="card">
+
+        <h2>
+            <i class="fa-solid fa-bell"></i>
+            Notifications
+        </h2>
+
+        <div class="notification success">
+            <i class="fa-solid fa-circle-check"></i>
+            <div>
+                <strong>Deposit Successful</strong>
+                <p>Your latest deposit has been added.</p>
+            </div>
+        </div>
+
+        <div class="notification info">
+            <i class="fa-solid fa-wallet"></i>
+            <div>
+                <strong>Premium Account</strong>
+                <p>Your account is running on the Premium plan.</p>
+            </div>
+        </div>
+
+        <div class="notification warning">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+                <strong>Security Tip</strong>
+                <p>Enable two-factor authentication for extra protection.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+FOOTER
+========================= -->
+
+<footer class="footer">
+
+    <p>
+        © 2026 NovaBank Demo • Secure Digital Banking Experience
+    </p>
+
+</footer>
+
+</main>
+
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Dashboard JavaScript -->
+<script src="js/dashboard.js"></script>
+
+</body>
+
+</html>
